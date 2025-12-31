@@ -1,0 +1,128 @@
+/* styles.css - Premium New Year Transition (Dark) */
+:root {
+  --bg-start: #0b0b14; /* deep night */
+  --bg-end: #1a0f1f;   /* wine-tinted night */
+  --text: #f7f7fb;
+  --accent: #ffd6e6;
+  --btn: #141421;
+  --btn-text: #ff5c93;
+  --glass: rgba(255,255,255,0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% 10%, #2a1832 0%, transparent 60%),
+              radial-gradient(900px 500px at 90% 20%, #26172e 0%, transparent 60%),
+              linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  display: grid; place-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.container { text-align: center; width: 100%; position: relative; }
+
+/* Ambient starfield */
+.stars, .confetti { position: fixed; inset: 0; pointer-events: none; }
+.stars::before, .stars::after {
+  content: ""; position: absolute; inset: -20%;
+  background-image: radial-gradient(2px 2px at 20% 30%, #ffffff66, transparent 60%),
+                    radial-gradient(2px 2px at 40% 70%, #ffffff55, transparent 60%),
+                    radial-gradient(2px 2px at 60% 20%, #ffffff44, transparent 60%),
+                    radial-gradient(2px 2px at 80% 50%, #ffffff66, transparent 60%),
+                    radial-gradient(2px 2px at 30% 80%, #ffffff55, transparent 60%);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+.stars::after { filter: blur(0.3px); opacity: 0.7; }
+@keyframes twinkle { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* Confetti (subtle premium lines) */
+.confetti span {
+  position: absolute; width: 2px; height: 14px; background: linear-gradient(180deg, #ff5c93, #ffd6e6);
+  top: -20px; left: 50%; transform: translateX(-50%);
+  animation: drop 4.2s ease-in infinite;
+  opacity: 0.8;
+}
+.confetti span:nth-child(odd) { height: 18px; background: linear-gradient(180deg, #ffd86d, #ff5c93); }
+.confetti span:nth-child(3n) { height: 20px; background: linear-gradient(180deg, #6df3ff, #a78bfa); }
+@keyframes drop { 0% { transform: translate(-50%, -20px) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-50%, 110vh) rotate(180deg); opacity: 0; } }
+
+/* Year display (2025 -> 2026) */
+.year {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: clamp(8px, 2.5vw, 16px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: clamp(3rem, 18vw, 12rem);
+  line-height: 1;
+  text-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+.digit { display: inline-block; line-height: 1; }
+.digit.last { position: relative; width: 1em; height: 1em; overflow: hidden; line-height: 1; }
+.digit.last .d5, .digit.last .d6 { position: absolute; left: 50%; transform: translateX(-50%); }
+.digit.last .d5 { bottom: 0; opacity: 1; }
+.digit.last .d6 { bottom: -100%; opacity: 0; }
+
+/* Morph animation */
+.morph .digit.last .d5 { animation: slideUpOut 1300ms cubic-bezier(.2,.8,.3,1) forwards; }
+.morph .digit.last .d6 { animation: slideUpIn 1300ms cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes slideUpOut { to { bottom: 100%; opacity: 0; filter: blur(1px); } }
+@keyframes slideUpIn { to { bottom: 0; opacity: 1; filter: blur(0); } }
+
+/* Wish reveal */
+.wish {
+  margin-top: 12px; font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 9vw, 4rem); opacity: 0; transform: translateY(10px) scale(0.98);
+}
+.wish.show { animation: fadeIn 900ms ease forwards; }
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Button */
+.btn {
+  margin-top: 16px; display: inline-block; font-size: 1rem; font-weight: 600;
+  color: var(--btn-text); background: var(--btn);
+  border: 1px solid #27273a; padding: 12px 18px; border-radius: 999px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.06); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #181827; }
+.btn:active { transform: scale(0.98); }
+
+/* Message card */
+.message {
+  margin: 18px auto 10px; line-height: 1.75; font-size: clamp(1rem, 3.6vw, 1.1rem);
+  max-width: 60ch; color: var(--accent);
+  background: var(--glass); backdrop-filter: blur(12px);
+  border-radius: 20px; padding: 18px 16px; box-shadow: 0 22px 48px rgba(0,0,0,0.45);
+  border: 1px solid #2a2a3b;
+}
+.message p { margin: 0 0 12px; }
+.message .closing { font-weight: 600; }
+
+/* Fireworks */
+.fogos { position: fixed; inset: 0; pointer-events: none; }
+.fogos .f1, .fogos .f2, .fogos .f3, .fogos .f4 { position: absolute; width: 100%; height: 100%; }
+.fogos span { position: absolute; width: 12px; height: 12px; }
+.fogos i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #ffeaf1; box-shadow: 0 0 18px rgba(255,255,255,0.85); animation: pop 1200ms ease-out infinite; }
+.f1 span:nth-child(1) { left: 15%; top: 70%; }
+.f1 span:nth-child(2) { left: 25%; top: 50%; }
+.f1 span:nth-child(3) { left: 10%; top: 35%; }
+.f2 span:nth-child(1) { left: 60%; top: 75%; }
+.f2 span:nth-child(2) { left: 75%; top: 55%; }
+.f2 span:nth-child(3) { left: 65%; top: 35%; }
+.f3 span:nth-child(1) { left: 35%; top: 25%; }
+.f3 span:nth-child(2) { left: 45%; top: 45%; }
+.f3 span:nth-child(3) { left: 30%; top: 60%; }
+.f4 span:nth-child(1) { left: 80%; top: 25%; }
+.f4 span:nth-child(2) { left: 90%; top: 40%; }
+.f4 span:nth-child(3) { left: 78%; top: 60%; }
+@keyframes pop { 0% { transform: scale(0); opacity: 0; } 20% { transform: scale(1); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+
+/* Mobile */
+@media (max-width: 420px) { .message { padding: 16px 14px; } .btn { width: 100%; } }

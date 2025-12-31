@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2026</title>
+  <!-- Optional Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="year" aria-live="polite">
+      <span class="digit">2</span>
+      <span class="digit">0</span>
+      <span class="digit">2</span>
+      <span class="digit last" id="lastDigit">
+        <span class="d5">5</span>
+        <span class="d6">6</span>
+      </span>
+    </div>
+
+    <h1 class="wish" id="wish" hidden>Happy New Year Kuttymaa 🎉</h1>
+
+    <button id="surpriseBtn" class="btn" hidden aria-controls="message" aria-expanded="false">Tap for a Surprise 💌</button>
+
+    <section id="message" class="message" hidden>
+      <p>A very very Happy New year Pappuuu 🫶🏻🥰🌍... 2025 la neraya nadandhurukum both good and bad... Bad ah nadandhadhu apdiye marandhutu indha year ah Superr happy and fresh ah start panu 🍃🎉🌟....  Indha year romba happy ah irukum nee nenachadhellam nadakanum nu na pray panikuren 🫧🎐... Nee kandipa inter clear pani articleship pova 😇.... Nee edhukum down aagira koodadhu mu nalla strong ah irukanum handle pananum 💪🏻🫂.... Un koodave irupen epome endha support naalum naa iruken nee unaku puduchadhu lan indha year nee panuva... Namalum indha year neraya places ku polam 🏍️💨🏞️....indha year na edhadhu thappu panirundha sorryyyy mu!... </p>
+      <p class="closing">💖 I lovvvvveeeee youuuuuu 😚😚😚😚😚😚😚😚😚😚😚😚😚😚💋💋💋💋💋💋💋💋💋💋💋💋.</p>
+    </section>
+
+    <div class="fogos" aria-hidden="true">
+      <div class="f1">
+        <span><i></i></span>
+        <span><i></i></span>
+        <span><i></i></span>
+      </div>
+      <div class="f2">
+        <span><i></i></span>
+        <span><i></i></span>
+        <span><i></i></span>
+      </div>
+      <div class="f3">
+        <span><i></i></span>
+        <span><i></i></span>
+        <span><i></i></span>
+      </div>
+      <div class="f4">
+        <span><i></i></span>
+        <span><i></i></span>
+        <span><i></i></span>
+      </div>
+    </div>
+    <!-- Ambient overlays -->
+    <div class="stars" aria-hidden="true"></div>
+    <div class="confetti" aria-hidden="true" id="confetti"></div>
+  </div>
+  <script>
+    // Orchestrate premium transition
+    const year = document.querySelector('.year');
+    const wish = document.getElementById('wish');
+    const btn = document.getElementById('surpriseBtn');
+    const msg = document.getElementById('message');
+
+    function showWish() {
+      wish.hidden = false;
+      wish.classList.add('show');
+      setTimeout(() => {
+        btn.hidden = false;
+      }, 400);
+    }
+
+    function startMorph() {
+      // add morph class to animate 5 -> 6
+      year.classList.add('morph');
+      // after morph completes, reveal wish and button
+      setTimeout(showWish, 1400);
+    }
+
+    // Confetti generator
+    function spawnConfetti(count = 48) {
+      const wrap = document.getElementById('confetti');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('span');
+        s.style.left = `${Math.random() * 100}%`;
+        s.style.animationDelay = `${(Math.random() * 4).toFixed(2)}s`;
+        s.style.opacity = `${(0.6 + Math.random() * 0.4).toFixed(2)}`;
+        wrap.appendChild(s);
+      }
+    }
+
+    // Kick off after a slight delay for dramatic effect
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(startMorph, 600);
+      const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduce) spawnConfetti(56);
+    });
+
+    btn.addEventListener('click', () => {
+      if (msg.hasAttribute('hidden')) {
+        msg.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.style.transform = 'scale(0.98)';
+        setTimeout(() => (btn.style.transform = ''), 150);
+      }
+    });
+  </script>
